@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple TODO App</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+        h1 { text-align: center; }
+        .todo-list { list-style: none; padding: 0; }
+        .todo-item { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #eee; padding: 10px 0; }
+        .completed { text-decoration: line-through; color: #888; }
+        form.add-form { display: flex; margin-bottom: 20px; }
+        input[type="text"] { flex-grow: 1; padding: 10px; margin-right: 10px; }
+        button { padding: 10px 20px; cursor: pointer; }
+        .actions { display: flex; gap: 5px; }
+        .toggle-btn { background: none; border: 1px solid #ccc; font-size: 0.8em; }
+        .delete-btn { background: #ff4444; color: white; border: none; }
+    </style>
+</head>
+<body>
+    <h1>TODO List</h1>
+
+    <form class="add-form" action="/" method="post">
+        <input type="text" name="title" placeholder="Add a new task..." required>
+        <button type="submit">Add</button>
+    </form>
+
+    <ul class="todo-list">
+        <li th:each="todo : ${todos}" class="todo-item">
+            <span th:text="${todo.title}" th:class="${todo.completed ? 'completed' : ''}">Task Title</span>
+            <div class="actions">
+                <form th:action="@{'/' + ${todo.id} + '/toggle'}" method="post" style="display:inline;">
+                    <button type="submit" class="toggle-btn" th:text="${todo.completed ? 'Undo' : 'Complete'}">Complete</button>
+                </form>
+                <form th:action="@{'/' + ${todo.id} + '/delete'}" method="post" style="display:inline;">
+                    <button type="submit" class="delete-btn">Delete</button>
+                </form>
+            </div>
+        </li>
+    </ul>
+</body>
+</html>
